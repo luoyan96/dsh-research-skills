@@ -14,6 +14,10 @@
 | [`hypothesis-research-loop`](skills/hypothesis-research-loop/SKILL.md) | 探索研究方向、决定下一步实验 | 假设树、最小判别实验、不可篡改研究日志 |
 | [`statistical-result-analysis`](skills/statistical-result-analysis/SKILL.md) | 分析 CSV/JSON/实验日志、比较方法 | 数据审计、统计方案、效应量/区间、结果报告 |
 | [`research-writing-and-rebuttal`](skills/research-writing-and-rebuttal/SKILL.md) | 中英文学术写作、修稿、审稿回复 | 证据图谱、草稿/改动日志、response matrix |
+| [`research-thesis`](skills/research-thesis/SKILL.md) | 将研究点子变成可证伪的主张 | 研究论题、claim register、go/no-go 决策 |
+| [`novelty-red-team`](skills/novelty-red-team/SKILL.md) | 主动攻击创新性与近邻重叠 | novelty memo、claim delta、pivot 建议 |
+| [`experiment-matrix`](skills/experiment-matrix/SKILL.md) | 将论文主张变成最小判别实验 | claim-to-evidence 实验矩阵、预算和审批请求 |
+| [`iclr-red-team`](skills/iclr-red-team/SKILL.md) | ICLR 类投稿前的模拟审稿与合规检查 | 严重度分级问题、修复计划、投稿就绪状态 |
 
 ## 快速开始
 
@@ -40,7 +44,7 @@
 ## 目录
 
 ```text
-skills/        # 六个可单独安装的 Skill
+skills/        # 十个可单独安装的 Skill
 templates/     # Artifact 和 Skill 共享模板
 fixtures/      # 成功与边界回归场景
 evaluations/   # 行为评测矩阵
