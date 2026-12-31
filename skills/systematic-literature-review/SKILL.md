@@ -1,6 +1,6 @@
 ---
 name: systematic-literature-review
-description: Create a reproducible systematic or scoping literature review with screening records, per-paper evidence extraction, thematic synthesis, and formatted references. Use for requests such as systematic review, SLR, PRISMA-style review, annotated bibliography, or cross-paper method comparison. Do not use for reviewing a single paper; route that task to academic-paper-review.
+description: 按协议开展系统综述或范围综述，保留筛选记录、排除依据、逐篇提取和主题综合。Use for systematic or scoping reviews, including PRISMA-style reporting. For comparison of an existing set without protocol-based screening, prefer related-work-synthesis when available.
 ---
 
 # Systematic literature review

@@ -1,6 +1,6 @@
 ---
 name: statistical-result-analysis
-description: Analyze research-result files such as CSV, JSON, TSV, experiment logs, or tables and produce a reproducible statistical report. Use for comparing methods, selecting statistical tests, computing uncertainty and effect sizes, checking result tables, or preparing a paper's results section. Do not use to fabricate observations, infer causality from an unsuitable design, or silently choose tests without recording assumptions.
+description: 分析原始实验结果、配对设计、效应量与不确定性。Use for statistical comparisons of CSV, JSON, TSV, logs or tables, choosing tests and checking their assumptions. For writing prose from an already verified analysis, prefer paper-results-writing when available. Do not infer unsupported causality or fabricate observations.
 ---
 
 # Statistical result analysis

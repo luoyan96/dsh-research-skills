@@ -1,6 +1,6 @@
 ---
 name: research-writing-and-rebuttal
-description: Draft, revise, polish, or respond to reviews for Chinese- or English-language academic manuscripts, including Markdown and LaTeX. Use for paper sections, abstracts, related work, methods/results/discussion, reviewer rebuttals, revision plans, or submission-readiness checks. Preserve formulas, terminology, citations, and measured results; never invent evidence, references, ethics approvals, author roles, or journal requirements.
+description: 组织整篇中英文稿件或跨章节修订，联动正文、审稿意见、证据映射和修改日志。Use for end-to-end manuscript drafting or coordinated revisions and rebuttals in Markdown or LaTeX. Prefer the specific section or response skill for a single deliverable when available. Never invent evidence, approvals or citations.
 ---
 
 # Research writing and rebuttal

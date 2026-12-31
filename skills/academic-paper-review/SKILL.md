@@ -1,6 +1,6 @@
 ---
 name: academic-paper-review
-description: Produce an evidence-grounded peer review or deep critical reading of one academic paper, PDF, preprint, or manuscript. Use for requests to review, critique, assess, summarize, prepare conference feedback, or identify revision priorities for a specific paper. Returns venue-aware strengths, weaknesses, numerical checks, reproducibility assessment, and actionable recommendations without inventing missing sections or results.
+description: 评审单篇论文，定位方法、实验和论证中的问题并给出修复建议。Use for critical peer review, venue feedback and revision priorities grounded in one paper. For descriptive reading notes alone, prefer literature-reading-notes when available.
 ---
 
 # Academic paper review

@@ -1,6 +1,6 @@
 ---
 name: research-thesis
-description: Turn an early ML/AI research idea into a one-page, falsifiable research thesis and an explicit go/no-go decision. Use when a user has a tentative research direction, wants to choose among ideas, start an ICLR-style project, or needs to state the problem, contribution, strongest related work, and success criteria before spending substantial compute. Do not use to invent novelty, results, or a research claim without evidence.
+description: 把一个初步研究方向压缩成有对照和推翻条件的论题，形成继续或调整的决定。Turn a tentative ML/AI idea into a one-page falsifiable thesis with a named comparator, a claim register and an explicit go/no-go decision before committing compute. For ranking several topics, prefer research-topic-selection when available.
 ---
 
 # Research thesis
