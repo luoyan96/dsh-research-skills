@@ -1,5 +1,9 @@
 # 收录范围与来源
 
+## 版本迁移
+
+以 `675a04a` 的 70 个 Skill 为来源。原 `SKILL.md` 在相应模块中改名为 `workflow.md`，同级模板和原有调用元数据一并保留。见[新入口和原名对照](catalog.md)。历史提示词里出现的旧调用名可交给路由器解析。
+
 ## 本地材料优先
 
 | 来源 | 整理方式 |
@@ -17,21 +21,21 @@
 
 | personal-agent 方法 | 仓库入口 |
 |---|---|
-| `patent-technical-disclosure` | [技术交底](../skills/patent-technical-disclosure/SKILL.md) |
-| `software-copyright-preparation` | [软著材料](../skills/software-copyright-preparation/SKILL.md) |
-| `research-figure-design` | [整体图稿规划](../skills/research-figure-design/SKILL.md) |
-| `research-presentation` | [汇报统筹](../skills/research-presentation/SKILL.md) |
-| `research-language-polishing` | [学术润色](../skills/research-language-polishing/SKILL.md) |
-| `research-library-curation` | [文献库整理](../skills/research-library-curation/SKILL.md) |
-| `research-topic-selection` | [研究选题](../skills/research-topic-selection/SKILL.md) |
-| `research-grant-development` | [申请书统筹](../skills/research-grant-development/SKILL.md) |
+| `patent-technical-disclosure` | [技术交底](../skills/patent-drafting/modules/patent-technical-disclosure/workflow.md) |
+| `software-copyright-preparation` | [软著材料](../skills/software-registration/modules/software-copyright-preparation/workflow.md) |
+| `research-figure-design` | [整体图稿规划](../skills/figure-planning/modules/research-figure-design/workflow.md) |
+| `research-presentation` | [汇报统筹](../skills/research-slides/modules/research-presentation/workflow.md) |
+| `research-language-polishing` | [学术润色](../skills/manuscript-editing/modules/research-language-polishing/workflow.md) |
+| `research-library-curation` | [文献库整理](../skills/literature-search/modules/research-library-curation/workflow.md) |
+| `research-topic-selection` | [研究选题](../skills/research-framing/modules/research-topic-selection/workflow.md) |
+| `research-grant-development` | [申请书统筹](../skills/grant-planning/modules/research-grant-development/workflow.md) |
 | `task-decomposition` | 下面的通用拆解方法，未计入 70 个专项 |
 
 ### 如何拆解跨领域任务
 
 先区分要交付文件还是要作出判断。从最终产物倒推中间成果，能独立使用或验收的部分才分开。多个动作只产生一件成果时合并处理。标明每项所依赖的输入，缺失材料时保留可完成部分和待定项，不代替用户指派任务。
 
-例如把一篇论文改成组会汇报，先用[单篇精读](../skills/literature-reading-notes/SKILL.md)定位原文图表，再按[论文组会](../skills/paper-lab-meeting-slides/SKILL.md)组织讲解。已有模板时才需要[模板复用](../skills/research-slide-template-reuse/SKILL.md)。最后通过[逐页验收](../skills/research-deck-quality-check/SKILL.md)记录实际检查过的页面。
+例如把一篇论文改成组会汇报，先用[单篇精读](../skills/paper-reading/modules/literature-reading-notes/workflow.md)定位原文图表，再按[论文组会](../skills/research-slides/modules/paper-lab-meeting-slides/workflow.md)组织讲解。已有模板时才需要[模板复用](../skills/slide-production/modules/research-slide-template-reuse/workflow.md)。最后通过[逐页验收](../skills/slide-production/modules/research-deck-quality-check/workflow.md)记录实际检查过的页面。
 
 ### 论文写作收藏
 

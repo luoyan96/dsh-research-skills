@@ -1,5 +1,6 @@
 """Validate repository structure with Python 3 and PyYAML."""
 
+import json
 import posixpath
 import re
 import sys
@@ -16,14 +17,14 @@ except ModuleNotFoundError as error:
 
 
 ROOT = Path(__file__).resolve().parents[1]
-CATEGORIES = {
-    "论文写作": 15,
-    "专利与软著": 10,
-    "科研绘图": 12,
-    "科研汇报与PPT": 10,
-    "文献调研": 8,
-    "实验研究": 10,
-    "基金申报": 5,
+ASSISTANT_COUNTS = {
+    "writing": (5, 15),
+    "ip": (3, 10),
+    "figures": (5, 12),
+    "slides": (3, 10),
+    "literature": (4, 8),
+    "experiments": (5, 10),
+    "grants": (2, 5),
 }
 LEGACY_FIXTURE_NAMES = {
     "academic-paper-review": "paper-review-abstract-only",
@@ -38,8 +39,9 @@ LEGACY_FIXTURE_NAMES = {
     "systematic-literature-review": "slr-incomplete-screening",
 }
 SLUG = r"[a-z0-9]+(?:-[a-z0-9]+)*"
-SKILL_LINK = re.compile(rf"\[[^]]+\]\(\.\./skills/({SLUG})/SKILL\.md\)")
-FIXTURE_LINK = re.compile(rf"\[[^]]+\]\(\.\./(fixtures/{SLUG}\.md)\)")
+SKILL_PATH = re.compile(rf"skills/{SLUG}/SKILL\.md")
+WORKFLOW_PATH = re.compile(rf"skills/{SLUG}/modules/({SLUG})/workflow\.md")
+FIXTURE_PATH = re.compile(rf"fixtures/{SLUG}\.md")
 LINK_DESTINATION = r'(?:<([^>\n]+)>|([^\s)]+))'
 INLINE_LINK = re.compile(r"(?<!\\)\]\(\s*" + LINK_DESTINATION)
 REFERENCE_LINK = re.compile(r"^ {0,3}\[[^]]+\]:\s*" + LINK_DESTINATION)
@@ -88,35 +90,34 @@ def require_string(data, key, path, errors):
     return value
 
 
-def check_skill(slug, names, descriptions, bodies, errors):
-    skill_path = f"skills/{slug}/SKILL.md"
-    if re.fullmatch(SLUG, slug) is None or len(slug) > 64:
-        errors.append(f"{skill_path}: invalid skill directory name")
-    source = read_text(skill_path, errors)
+def check_workflow(path, slug, records, errors):
+    source = read_text(path, errors)
     front_matter = re.match(r"\A---[ \t]*\n(.*?)\n---[ \t]*(?:\n|\Z)", source, re.S)
     if front_matter is None:
-        errors.append(f"{skill_path}: expected YAML front matter")
+        errors.append(f"{path}: expected YAML front matter")
+        return
+    metadata = read_mapping(front_matter[1], path, errors)
+    name = require_string(metadata, "name", path, errors)
+    description = require_string(metadata, "description", path, errors)
+    if name and name != slug:
+        errors.append(f"{path}: name {name!r} must match directory {slug!r}")
+    if name:
+        records["name"].setdefault(name, []).append(path)
+    if description:
+        if len(description) > 1024:
+            errors.append(f"{path}: description exceeds 1024 characters")
+        records["description"].setdefault(" ".join(description.split()), []).append(path)
+    body = source[front_matter.end():].strip()
+    body = re.sub(r"\A#[ \t]+[^\n]*(?:\n|\Z)", "", body)
+    normalized = " ".join(body.split())
+    if not normalized:
+        errors.append(f"{path}: missing workflow body")
     else:
-        metadata = read_mapping(front_matter[1], skill_path, errors)
-        name = require_string(metadata, "name", skill_path, errors)
-        description = require_string(metadata, "description", skill_path, errors)
-        if name and name != slug:
-            errors.append(f"{skill_path}: name {name!r} must match directory {slug!r}")
-        if name:
-            names.setdefault(name, []).append(slug)
-        if description:
-            if len(description) > 1024:
-                errors.append(f"{skill_path}: description exceeds 1024 characters")
-            descriptions.setdefault(" ".join(description.split()), []).append(slug)
-        body = source[front_matter.end():].strip()
-        body = re.sub(r"\A#[ \t]+[^\n]*(?:\n|\Z)", "", body)
-        normalized = " ".join(body.split())
-        if not normalized:
-            errors.append(f"{skill_path}: missing workflow body")
-        else:
-            bodies.setdefault(normalized, []).append(slug)
+        records["workflow body"].setdefault(normalized, []).append(path)
 
-    agent_path = f"skills/{slug}/agents/openai.yaml"
+
+def check_agent(directory, slug, errors):
+    agent_path = f"{directory}/agents/openai.yaml"
     agent = read_mapping(read_text(agent_path, errors), agent_path, errors)
     interface = agent.get("interface")
     if not isinstance(interface, dict):
@@ -143,15 +144,22 @@ def markdown_lines(source):
             yield number, line
 
 
+def inline_destinations(line):
+    return [match[1] or match[2] for match in INLINE_LINK.finditer(INLINE_CODE.sub("", line))]
+
+
 def check_links(path, source, known_paths, errors):
+    links = {}
     for number, line in markdown_lines(source):
-        inline = INLINE_LINK.finditer(INLINE_CODE.sub("", line))
+        destinations = inline_destinations(line)
         reference = REFERENCE_LINK.match(line)
-        destinations = [match[1] or match[2] for match in inline]
         if reference:
             destinations.append(reference[1] or reference[2])
         for target in destinations:
-            check_link(path, number, target, known_paths, errors)
+            normalized = check_link(path, number, target, known_paths, errors)
+            if normalized:
+                links.setdefault(number, []).append(normalized)
+    return links
 
 
 def check_link(path, number, target, known_paths, errors):
@@ -180,107 +188,140 @@ def check_link(path, number, target, known_paths, errors):
         errors.append(f"{location}: unresolved relative Markdown link: {target}")
     elif not (ROOT / normalized).resolve().is_relative_to(ROOT):
         errors.append(f"{location}: Markdown link leaves the repository: {target}")
+    else:
+        return normalized
 
 
-def check_coverage(label, entries, slugs, errors):
-    for slug, count in sorted(Counter(entries).items()):
+def check_coverage(label, entries, expected, errors):
+    counts = Counter(entries)
+    expected = set(expected)
+    for entry, count in sorted(counts.items()):
         if count > 1:
-            errors.append(f"{label}: duplicate entry for {slug}")
-    for slug in sorted(slugs - set(entries)):
-        errors.append(f"{label}: missing entry for {slug}")
-    for slug in sorted(set(entries) - slugs):
-        errors.append(f"{label}: no skill directory for {slug}")
+            errors.append(f"{label}: duplicate entry for {entry}")
+    for entry in sorted(expected - counts.keys()):
+        errors.append(f"{label}: missing entry for {entry}")
+    for entry in sorted(counts.keys() - expected):
+        errors.append(f"{label}: unexpected entry for {entry}")
 
 
-def check_catalog(source, slugs, errors):
-    filename = "docs/catalog.md"
-    categories = {}
-    current = ""
-    for number, line in markdown_lines(source):
-        if line.startswith("## "):
-            heading = re.fullmatch(r"## (.+)（([0-9]+)）\s*", line)
-            current = heading[1] if heading and heading[1] in CATEGORIES else ""
-            if not current:
-                errors.append(f"{filename}:{number}: unknown category heading")
-            elif current in categories:
-                errors.append(f"{filename}:{number}: duplicate category {current}")
-            else:
-                categories[current] = []
-            if current and int(heading[2]) != CATEGORIES[current]:
-                errors.append(f"{filename}:{number}: category count does not match scope")
-        links = SKILL_LINK.findall(line) if line.startswith("|") else []
-        if links and (not current or len(links) != 1 or set(PROMPT_REF.findall(line)) != set(links)):
-            errors.append(f"{filename}:{number}: expected one skill and matching invocation")
-        if current:
-            categories[current].extend(links)
-
-    for category, count in CATEGORIES.items():
-        found = len(categories.get(category, []))
-        if found != count:
-            errors.append(f"{filename}: {category} requires {count} skills, found {found}")
-    check_coverage(filename, [slug for rows in categories.values() for slug in rows], slugs, errors)
-    return categories
+def unique_json_mapping(pairs):
+    mapping = dict(pairs)
+    if len(mapping) != len(pairs):
+        raise ValueError("duplicate JSON mapping key")
+    return mapping
 
 
-def check_matrix(source, categories, slugs, markdown, errors):
-    filename = "evaluations/matrix.md"
-    matrix_rows = {category: [] for category in CATEGORIES}
-    rows = []
-    fixtures = set()
-    current = ""
-    for number, line in markdown_lines(source):
-        if line.startswith("## "):
-            current = line[3:].strip()
-        if not line.startswith("|"):
+def require_list(data, key, path, errors):
+    items = data.get(key)
+    if not isinstance(items, list) or not items:
+        errors.append(f"{path}: expected a nonempty {key} array")
+        return []
+    return items
+
+
+def catalog_items(data, key, path, errors):
+    for index, item in enumerate(require_list(data, key, path, errors)):
+        location = f"{path}.{key}[{index}]"
+        if not isinstance(item, dict):
+            errors.append(f"{location}: expected an object")
             continue
-        skills = SKILL_LINK.findall(line)
-        linked_fixtures = FIXTURE_LINK.findall(line)
-        if not skills and not linked_fixtures:
+        slug = require_string(item, "id", location, errors)
+        require_string(item, "title", location, errors)
+        if re.fullmatch(SLUG, slug) is None or len(slug) > 64:
+            errors.append(f"{location}: invalid id {slug!r}")
             continue
-        if len(skills) != 1 or len(linked_fixtures) != 1 or current not in matrix_rows:
-            errors.append(f"{filename}:{number}: expected one skill and one fixture in a category")
+        yield slug, item, location
+
+
+def read_catalog(errors):
+    path = "catalog.json"
+    try:
+        data = json.loads(read_text(path, errors), object_pairs_hook=unique_json_mapping)
+    except ValueError as error:
+        errors.append(f"{path}: invalid JSON ({error})")
+        data = {}
+    if not isinstance(data, dict):
+        errors.append(f"{path}: expected an object")
+        data = {}
+
+    assistants, skills, workflows = {}, {}, {}
+    assistant_ids, skill_ids, module_ids = [], [], []
+    for assistant_id, assistant, assistant_location in catalog_items(data, "assistants", path, errors):
+        assistant_ids.append(assistant_id)
+        assistant_skills = assistants.setdefault(assistant_id, [])
+        assistant_modules = []
+        for skill_id, skill, skill_location in catalog_items(assistant, "skills", assistant_location, errors):
+            skill_ids.append(skill_id)
+            assistant_skills.append(skill_id)
+            skill_modules = skills.setdefault(skill_id, [])
+            for module_id, module, location in catalog_items(skill, "modules", skill_location, errors):
+                module_ids.append(module_id)
+                assistant_modules.append(module_id)
+                skill_modules.append(module_id)
+                require_string(module, "summary", location, errors)
+                references = require_list(module, "references", location, errors)
+                valid_references = [
+                    name for name in references
+                    if isinstance(name, str) and re.fullmatch(rf"{SLUG}\.md", name)
+                ]
+                if len(references) != len(valid_references):
+                    errors.append(f"{location}: references must contain local Markdown filenames")
+                directory = f"skills/{skill_id}/modules/{module_id}"
+                workflows[directory] = valid_references
+
+        if assistant_id in ASSISTANT_COUNTS:
+            expected_skills, expected_modules = ASSISTANT_COUNTS[assistant_id]
+            if len(assistant_skills) != expected_skills or len(assistant_modules) != expected_modules:
+                errors.append(
+                    f"{assistant_location}: {assistant_id} requires {expected_skills} skills and "
+                    f"{expected_modules} modules, found {len(assistant_skills)} skills and "
+                    f"{len(assistant_modules)} modules"
+                )
+
+    check_coverage(path, assistant_ids, ASSISTANT_COUNTS, errors)
+    all_ids = assistant_ids + skill_ids + module_ids
+    for slug, count in sorted(Counter(all_ids).items()):
+        if count > 1:
+            errors.append(f"{path}: duplicate id {slug}")
+    return assistants, skills, workflows
+
+
+def children(path, predicate):
+    return [
+        child.name for child in (ROOT / path).glob("*")
+        if not child.name.startswith(".") and predicate(child)
+    ]
+
+
+def check_document_rows(path, markdown, links, workflows, errors, *, matrix=False):
+    rows, fixtures = [], []
+    for number, line in markdown_lines(markdown.get(path, "")):
+        if not line.lstrip().startswith("|"):
             continue
-        slug, fixture = skills[0], linked_fixtures[0]
-        expected = LEGACY_FIXTURE_NAMES.get(slug, slug)
-        if fixture != f"fixtures/{expected}.md":
-            errors.append(f"{filename}:{number}: {slug} must link to fixtures/{expected}.md")
-        rows.append(slug)
-        matrix_rows[current].append(slug)
-        if fixture in fixtures:
-            errors.append(f"{filename}:{number}: fixture is reused: {fixture}")
-        fixtures.add(fixture)
-        fixture_source = markdown.get(fixture, "")
-        for heading in ("## 成功", "## 边界"):
-            matches = sum(line.rstrip() == heading for _, line in markdown_lines(fixture_source))
-            if matches != 1:
-                errors.append(f"{fixture}: expected one {heading} heading")
+        targets = links.get(path, {}).get(number, [])
+        methods = [target for target in targets if WORKFLOW_PATH.fullmatch(target)]
+        cases = [target for target in targets if FIXTURE_PATH.fullmatch(target)] if matrix else []
+        if not methods and not cases:
+            continue
+        if len(methods) != 1 or (matrix and len(cases) != 1):
+            expected = "one module workflow and one fixture" if matrix else "one module workflow"
+            errors.append(f"{path}:{number}: expected {expected}")
+            continue
+        workflow = methods[0]
+        rows.append(workflow)
+        if matrix:
+            slug = WORKFLOW_PATH.fullmatch(workflow)[1]
+            expected = f"fixtures/{LEGACY_FIXTURE_NAMES.get(slug, slug)}.md"
+            fixture = cases[0]
+            if fixture != expected:
+                errors.append(f"{path}:{number}: {slug} must link to {expected}")
+            fixtures.append(fixture)
 
-    for category, expected in categories.items():
-        if set(expected) != set(matrix_rows[category]):
-            errors.append(f"{filename}: {category} skill entries differ from the catalog")
-    check_coverage(filename, rows, slugs, errors)
-    return len(fixtures)
+    check_coverage(path, rows, workflows, errors)
+    return fixtures
 
 
-def main():
-    errors = []
-    directories = sorted(path.name for path in (ROOT / "skills").glob("*") if path.is_dir())
-    expected_count = sum(CATEGORIES.values())
-    if len(directories) != expected_count:
-        errors.append(f"skills/: expected {expected_count} directories, found {len(directories)}")
-
-    names, descriptions, bodies = {}, {}, {}
-    for slug in directories:
-        check_skill(slug, names, descriptions, bodies, errors)
-    for label, records in (
-        ("duplicate name", names),
-        ("duplicate description", descriptions),
-        ("duplicate workflow body", bodies),
-    ):
-        for slugs in records.values():
-            if len(slugs) > 1:
-                errors.append(f"skills/: {label}: {', '.join(slugs)}")
-
+def read_markdown(errors):
     known_paths = {"."}
     markdown = {}
     for path in ROOT.rglob("*"):
@@ -291,21 +332,98 @@ def main():
         known_paths.add(portable)
         if path.suffix.lower() == ".md" and path.is_file():
             markdown[portable] = read_text(portable, errors)
-    for path, source in sorted(markdown.items()):
-        check_links(path, source, known_paths, errors)
+    links = {
+        path: check_links(path, source, known_paths, errors)
+        for path, source in sorted(markdown.items())
+    }
+    return markdown, links
 
-    expected_slugs = set(directories)
-    categories = check_catalog(markdown.get("docs/catalog.md", ""), expected_slugs, errors)
-    fixture_count = check_matrix(
-        markdown.get("evaluations/matrix.md", ""), categories, expected_slugs, markdown, errors
+
+def check_navigation(path, pattern, expected, links, errors):
+    destinations = {
+        target for row in links.get(path, {}).values()
+        for target in row if pattern.fullmatch(target)
+    }
+    check_coverage(f"{path} links", destinations, expected, errors)
+
+
+def check_structure(assistants, skills, modules, markdown, links, errors):
+    check_coverage(
+        "assistants/", children("assistants", Path.is_file),
+        [f"{slug}.md" for slug in assistants], errors,
     )
+    check_coverage("skills/", children("skills", Path.is_dir), skills, errors)
+    skill_paths = [path for path in markdown if posixpath.basename(path).lower() == "skill.md"]
+    check_coverage(
+        "SKILL.md entry points", skill_paths, [f"skills/{skill}/SKILL.md" for skill in skills], errors,
+    )
+
+    for assistant, assistant_skills in assistants.items():
+        check_navigation(
+            f"assistants/{assistant}.md", SKILL_PATH,
+            [f"skills/{skill}/SKILL.md" for skill in assistant_skills], links, errors,
+        )
+
+    records = {key: {} for key in ("name", "description", "workflow body")}
+    for skill, skill_modules in skills.items():
+        directory = f"skills/{skill}"
+        path = f"{directory}/SKILL.md"
+        check_workflow(path, skill, records, errors)
+        check_agent(directory, skill, errors)
+        check_coverage(
+            f"{directory}/modules/", children(f"{directory}/modules", Path.is_dir), skill_modules, errors,
+        )
+        check_navigation(
+            path, WORKFLOW_PATH, [f"{directory}/modules/{slug}/workflow.md" for slug in skill_modules],
+            links, errors,
+        )
+
+    for directory, references in modules.items():
+        slug = posixpath.basename(directory)
+        path = f"{directory}/workflow.md"
+        check_workflow(path, slug, records, errors)
+        check_agent(directory, slug, errors)
+        reference_dir = f"{directory}/references"
+        check_coverage(f"{reference_dir}/", references, children(reference_dir, Path.is_file), errors)
+        check_navigation(
+            path, re.compile(rf"{re.escape(reference_dir)}/{SLUG}\.md"),
+            [f"{reference_dir}/{name}" for name in references], links, errors,
+        )
+
+    for label, entries in records.items():
+        for paths in entries.values():
+            if len(paths) > 1:
+                errors.append(f"skills/: duplicate {label}: {', '.join(paths)}")
+
+
+def check_fixtures(fixtures, markdown, errors):
+    expected = [path for path in markdown if FIXTURE_PATH.fullmatch(path)]
+    check_coverage("evaluations/matrix.md fixtures", fixtures, expected, errors)
+    for fixture in sorted(set(fixtures)):
+        headings = Counter(line.rstrip() for _, line in markdown_lines(markdown.get(fixture, "")))
+        for heading in ("## 成功", "## 边界"):
+            if headings[heading] != 1:
+                errors.append(f"{fixture}: expected one {heading} heading")
+
+
+def main():
+    errors = []
+    assistants, skills, modules = read_catalog(errors)
+    markdown, links = read_markdown(errors)
+    check_structure(assistants, skills, modules, markdown, links, errors)
+    workflow_paths = [f"{directory}/workflow.md" for directory in modules]
+    check_document_rows("docs/catalog.md", markdown, links, workflow_paths, errors)
+    fixtures = check_document_rows(
+        "evaluations/matrix.md", markdown, links, workflow_paths, errors, matrix=True
+    )
+    check_fixtures(fixtures, markdown, errors)
     if errors:
         print("\n".join(errors), file=sys.stderr)
         print(f"Validation failed with {len(errors)} error(s).", file=sys.stderr)
         return 1
     print(
-        f"Validated {len(directories)} skills, {len(categories)} categories, "
-        f"and {fixture_count} fixtures."
+        f"Validated {len(assistants)} assistants, {len(skills)} skills, "
+        f"{len(modules)} modules, and {len(fixtures)} fixtures."
     )
     return 0
 

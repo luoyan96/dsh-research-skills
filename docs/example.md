@@ -10,7 +10,7 @@
 
 ## 论文结果
 
-调用 [paper-results-writing](../skills/paper-results-writing/SKILL.md)，要求用两句话解释错误和覆盖率的变化。
+调用 `$paper-drafting` 的[结果](../skills/paper-drafting/modules/paper-results-writing/workflow.md)，要求用两句话解释错误和覆盖率的变化。
 
 > 在同一批 100 张扫描页上，加入校验后，错误自动写入从 10 张降至 3 张，自动写入覆盖率从 100% 降至 90%（T1，表 1）。其余 10 张转入人工复核，现有记录无法判断最终处理准确率或总耗时。
 
@@ -18,7 +18,7 @@
 
 ## 论文配图
 
-调用 [paper-framework-figure](../skills/paper-framework-figure/SKILL.md)，要求用两条对照路径解释新增环节。沿用本地 ICLR 参考图总结里的对齐比较法。
+调用 `$method-diagrams` 的[论文总览图](../skills/method-diagrams/modules/paper-framework-figure/workflow.md)，要求用两条对照路径解释新增环节。沿用本地 ICLR 参考图总结里的对齐比较法。
 
 | 路径 | 共同输入 | 变化环节 | 自动写入 | 人工复核 |
 |---|---|---|---|---|
@@ -29,7 +29,7 @@
 
 ## 组会汇报
 
-调用 [paper-lab-meeting-slides](../skills/paper-lab-meeting-slides/SKILL.md)，将结果组织为一页。
+调用 `$research-slides` 的[论文组会](../skills/research-slides/modules/paper-lab-meeting-slides/workflow.md)，将结果组织为一页。
 
 - **标题**　每 100 张扫描页少写错 7 张，同时有 10 张需要人工复核
 - **主图**　两条长度为 100 的堆叠条，按正确写入、错误写入、待复核分段。直接标记 90/10/0 和 87/3/10，页脚注明 T1 表 1。
@@ -38,7 +38,7 @@
 
 ## 专利技术支持关系
 
-调用 [patent-claim-support](../skills/patent-claim-support/SKILL.md)，给定一段待核对的技术草稿“校验不一致时转入人工复核，校验码缺失时自动补全”。
+调用 `$patent-drafting` 的[权利要求支持](../skills/patent-drafting/modules/patent-claim-support/workflow.md)，给定一段待核对的技术草稿“校验不一致时转入人工复核，校验码缺失时自动补全”。
 
 | 特征 | 实现说明 | 图示 | 审阅记录 |
 |---|---|---|---|

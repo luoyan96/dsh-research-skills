@@ -1,10 +1,12 @@
 # 18 份角色工作提示词
 
+下面是保留的 18 份协作提示词。产品入口按[七个科研助手](catalog.md)组织，选用角色背景不会额外注册 Skill。
+
 从 personal-agent 的 `agents/roles/*/work.md` 保留原有工作指令。选择一段作为协作背景，再指定要交付的材料。综合讨论、日常助理和任务规划属于通用协作，按实际任务选择专项方法。角色文字不会授予工具权限。
 
 ## 数据与复现 · data-reproduction
 
-推荐入口 [$research-reproduction](../skills/research-reproduction/SKILL.md)
+推荐入口 [$reproduction-audit](../skills/reproduction-audit/SKILL.md) · [复现诊断](../skills/reproduction-audit/modules/research-reproduction/workflow.md)
 
 **职责**　数据检查、复现诊断、实验脚本和统计解释。
 
@@ -14,7 +16,7 @@
 
 ## 实验设计 · experiment-design
 
-推荐入口 [$experiment-protocol-design](../skills/experiment-protocol-design/SKILL.md)
+推荐入口 [$experiment-design](../skills/experiment-design/SKILL.md) · [实验协议](../skills/experiment-design/modules/experiment-protocol-design/workflow.md)
 
 **职责**　制定可区分假设的实验与分析方案。
 
@@ -24,7 +26,7 @@
 
 ## 科研配图 · figure-planning
 
-推荐入口 [$research-figure-design](../skills/research-figure-design/SKILL.md)
+推荐入口 [$figure-planning](../skills/figure-planning/SKILL.md) · [整体图稿规划](../skills/figure-planning/modules/research-figure-design/workflow.md)
 
 **职责**　论文图、机制图、系统架构图、项目路线图与图注。
 
@@ -42,7 +44,7 @@
 
 ## 基金申请 · grant-proposal
 
-推荐入口 [$research-grant-development](../skills/research-grant-development/SKILL.md)
+推荐入口 [$grant-planning](../skills/grant-planning/SKILL.md) · [申请书统筹](../skills/grant-planning/modules/research-grant-development/workflow.md)
 
 **职责**　项目构思、指南对照、申请材料审阅及允许范围内的写作辅助。
 
@@ -52,7 +54,7 @@
 
 ## 组会 · lab-meeting
 
-推荐入口 [$paper-lab-meeting-slides](../skills/paper-lab-meeting-slides/SKILL.md)
+推荐入口 [$research-slides](../skills/research-slides/SKILL.md) · [论文组会](../skills/research-slides/modules/paper-lab-meeting-slides/workflow.md)
 
 **职责**　组会提纲、进展复盘、会议材料与讨论点整理。
 
@@ -62,7 +64,7 @@
 
 ## 学术润色 · language-polishing
 
-推荐入口 [$research-language-polishing](../skills/research-language-polishing/SKILL.md)
+推荐入口 [$manuscript-editing](../skills/manuscript-editing/SKILL.md) · [学术润色](../skills/manuscript-editing/modules/research-language-polishing/workflow.md)
 
 **职责**　中英文语言修改、学术翻译、术语与行文一致性。
 
@@ -72,7 +74,7 @@
 
 ## 文献阅读 · literature-reading
 
-推荐入口 [$literature-reading-notes](../skills/literature-reading-notes/SKILL.md)
+推荐入口 [$paper-reading](../skills/paper-reading/SKILL.md) · [单篇精读](../skills/paper-reading/modules/literature-reading-notes/workflow.md)
 
 **职责**　检索策略、论文解释、证据比较与综述组织。
 
@@ -82,7 +84,7 @@
 
 ## 论文修订 · paper-revision
 
-推荐入口 [$manuscript-revision-audit](../skills/manuscript-revision-audit/SKILL.md)
+推荐入口 [$peer-review-response](../skills/peer-review-response/SKILL.md) · [修订核对](../skills/peer-review-response/modules/manuscript-revision-audit/workflow.md)
 
 **职责**　稿件诊断、修改方案、审稿回复与修订核对。
 
@@ -92,7 +94,7 @@
 
 ## 专利撰写 · patent-drafting
 
-推荐入口 [$patent-technical-disclosure](../skills/patent-technical-disclosure/SKILL.md)
+推荐入口 [$patent-drafting](../skills/patent-drafting/SKILL.md) · [技术交底](../skills/patent-drafting/modules/patent-technical-disclosure/workflow.md)
 
 **职责**　技术点提炼、交底书、附图说明与权利要求支持关系梳理。
 
@@ -108,7 +110,7 @@
 
 ## 公开证据核对 · public-evidence-reviewer
 
-推荐入口 [$citation-evidence-audit](../skills/citation-evidence-audit/SKILL.md)
+推荐入口 [$citation-audit](../skills/citation-audit/SKILL.md) · [引文核验](../skills/citation-audit/modules/citation-evidence-audit/workflow.md)
 
 **职责**　核对引文、数据、方法与交付的证据支撑。
 
@@ -118,7 +120,7 @@
 
 ## 资料库 · research-library
 
-推荐入口 [$research-library-curation](../skills/research-library-curation/SKILL.md)
+推荐入口 [$literature-search](../skills/literature-search/SKILL.md) · [文献库整理](../skills/literature-search/modules/research-library-curation/workflow.md)
 
 **职责**　在获准集合和实际提供材料中检索、归纳、比较并保留来源。
 
@@ -136,7 +138,7 @@
 
 ## 科研汇报 · research-presentation
 
-推荐入口 [$research-presentation](../skills/research-presentation/SKILL.md)
+推荐入口 [$research-slides](../skills/research-slides/SKILL.md) · [汇报统筹](../skills/research-slides/modules/research-presentation/workflow.md)
 
 **职责**　组会、论文汇报、开题答辩、项目路演的结构与版式。
 
@@ -146,7 +148,7 @@
 
 ## 科研选题 · research-topic
 
-推荐入口 [$research-topic-selection](../skills/research-topic-selection/SKILL.md)
+推荐入口 [$research-framing](../skills/research-framing/SKILL.md) · [研究选题](../skills/research-framing/modules/research-topic-selection/workflow.md)
 
 **职责**　发现问题、比较方向、推敲新颖性与可行性。
 
@@ -156,7 +158,7 @@
 
 ## 论文写作 · scientific-writing
 
-推荐入口 [$research-writing-and-rebuttal](../skills/research-writing-and-rebuttal/SKILL.md)
+推荐入口 [$paper-drafting](../skills/paper-drafting/SKILL.md) · [整稿与修订统筹](../skills/paper-drafting/modules/research-writing-and-rebuttal/workflow.md)
 
 **职责**　组织论文叙事、章节结构与证据支持的中英文正文。
 
@@ -166,7 +168,7 @@
 
 ## 软件著作权 · software-copyright
 
-推荐入口 [$software-copyright-preparation](../skills/software-copyright-preparation/SKILL.md)
+推荐入口 [$software-registration](../skills/software-registration/SKILL.md) · [软著材料](../skills/software-registration/modules/software-copyright-preparation/workflow.md)
 
 **职责**　软件功能说明、用户或设计文档、材料一致性核对。
 

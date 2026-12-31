@@ -1,15 +1,25 @@
-# Skill governance
+# 科研助手与 Skill 维护规则
 
-This repository defines scientific SOPs, evidence rules, artifacts, and evaluations. Deterministic search, parsing, downloading, citation validation, storage, and execution belong to `dsh-research-plugins`; do not duplicate their implementation or invent their schemas here.
+## 层级与职责
 
-All saved Markdown artifacts use [the shared front matter](../templates/artifact.md). A source record includes a stable source/artifact ID and a plugin-provided locator. Claims without adequate evidence are explicitly uncertain. Approval-required actions include installs, downloads, private-data access, paid/GPU resources, long jobs, and deletion or overwrite.
+- [助手](../assistants/)负责按交付目标选择 Skill，保留跨步骤的用户要求、已授权材料和证据位置。助手提示词独立于 Skill 的发现目录。
+- [Skill](../skills/)是最小独立安装单元。每个目录只有一个 `SKILL.md`，列出触发条件、相邻任务边界与相对链接。安装整个目录后，不依赖其它助手或仓库脚本。
+- 专项模块位于 `modules/<旧名>/workflow.md`。先选择工作流程，需要格式或验收细则时再读其引用的模板。历史 `agents/openai.yaml` 供旧提示词溯源，宿主只注册每个 Skill 根目录下的元数据。
+- [机器目录](../catalog.json)记录助手、Skill 和模块的唯一 ID、归属、简介与参考文件名。各层 ID 不重名。变更目录时同步[人工索引](catalog.md)、[提示词](prompts.md)和[评测矩阵](../evaluations/matrix.md)。
 
-Create a new skill from [the template](../templates/SKILL.md), add a positive and a boundary/blocked fixture, then add its cases to the evaluation matrix.
+## 如何增补
 
-## 分类与维护
+先查同一交付物。只换角色、语言或行业示例时，给现有方法补例子。若输入证据、操作步骤或验收标准发生变化，先考虑增补一个专项。只有需要独立安装和调用时才按[入口模板](../templates/skill-template.md)新增 Skill。保持原名可检索，避免同一入口出现多个版本。
 
-先在[目录](catalog.md)查同一交付物。仅换角色、语气、行业例子或输出语言时，优先给已有方法补一条示例。若任务需要不同的输入证据、操作步骤和验收标准，再拆为专项。保留已有调用名，避免旧项目失去入口。
+优先保留用户已总结的方法，来源和适用条件写进配套参考文件。第三方项目先记录出处，核实许可后再收录原件。示例使用虚构或脱敏材料。
 
-每个目录都应能单独复制。入口要链接其所需的本地参考文件。提示词中的调用名与目录名保持一致。引用个人经验时写明来源与适用条件，示例使用虚构或脱敏材料。第三方资源先记录来源，确认许可后再决定是否引入文件。
+## 执行与证据
 
-变更后同步[目录](catalog.md)、[评测矩阵](../evaluations/matrix.md)和 README 的统计。评测文件分别以“## 成功”和“## 边界”列出输入与可观察的预期行为。用 `python scripts/validate_skills.py` 检查结构，再选取受影响的样例和最容易混淆的相邻任务，核对实际输出。
+仓库提供工作方法，工具实现和参数以实际宿主为准。重要结论保留来源 ID、版本及定位。材料不足时标注缺口。保存的 Markdown 产物遵循[统一字段](../templates/artifact.md)，可用时由 `artifact_save` 保存。缺工具时明确哪些检索、生成、检查或保存步骤尚未执行。安装、下载、私有数据访问、付费或 GPU 资源、长任务、删除和覆盖都沿用用户的授权范围。
+
+## 验收
+
+1. 在 `fixtures/` 为各模块提供成功与边界场景，每个文件包含“## 成功”和“## 边界”两个小节。旧样例沿用历史路径。
+2. 运行 `python scripts/validate_skills.py` 和 `python -m unittest discover -s tests`。如果调整分类配额，同步更新校验器和测试。
+3. 对容易混淆的任务分别试用自然语言与明确 ID。核对所选路径及实际读取清单，特别检查输入不明确时是否误加载多个工作流。
+4. 用对应场景对照实际产物，检查事实定位、操作顺序和失败处理。结构通过不代表模型已经正确执行所有场景。

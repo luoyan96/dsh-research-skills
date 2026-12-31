@@ -1,88 +1,78 @@
 # DSH Research Skills
 
-70 个可单独使用的科研 Skill，按交付物分为七类。每个目录包含工作步骤、配套参考文件和默认调用提示词。
+**7 个科研助手 · 27 个可独立安装的 Skill · 70 个按需读取的专项模块**
 
-**[浏览 70 个专项方法](docs/catalog.md)** · [24 条可复制提示词](docs/prompts.md) · [18 份角色工作说明](docs/roles.md) · [材料来源与外部项目](docs/sources.md)
+按你要交付的成果选择助手。助手负责选方法，Skill 负责选具体步骤。只写摘要时，只需要论文起草里的摘要模块。
 
-| 方向 | 数量 | 常用入口 |
-|---|---:|---|
-| 论文写作 | 15 | [基准论文叙事](skills/benchmark-paper-writing/SKILL.md) · [摘要](skills/paper-abstract-writing/SKILL.md) · [审稿回复](skills/paper-rebuttal-response/SKILL.md) |
-| 专利与软著 | 10 | [发明点挖掘](skills/patent-invention-mining/SKILL.md) · [技术交底](skills/patent-technical-disclosure/SKILL.md) · [软著材料](skills/software-copyright-preparation/SKILL.md) |
-| 科研绘图 | 12 | [论文总览图](skills/paper-framework-figure/SKILL.md) · [实验数据图](skills/scientific-data-plot/SKILL.md) · [科研生图提示词](skills/scientific-image-prompt/SKILL.md) |
-| 科研汇报与PPT | 10 | [论文组会](skills/paper-lab-meeting-slides/SKILL.md) · [模板复用](skills/research-slide-template-reuse/SKILL.md) · [逐页验收](skills/research-deck-quality-check/SKILL.md) |
-| 文献调研 | 8 | [论文检索](skills/paper-search-pro/SKILL.md) · [引文核验](skills/citation-evidence-audit/SKILL.md) · [系统综述](skills/systematic-literature-review/SKILL.md) |
-| 实验研究 | 10 | [可证伪论题](skills/research-thesis/SKILL.md) · [实验矩阵](skills/experiment-matrix/SKILL.md) · [统计分析](skills/statistical-result-analysis/SKILL.md) |
-| 基金申报 | 5 | [指南筛选](skills/grant-opportunity-screening/SKILL.md) · [科学问题与目标](skills/grant-specific-aims/SKILL.md) · [申请书预审](skills/grant-application-review/SKILL.md) |
+[查找全部专项和旧调用名](docs/catalog.md) · [24 条任务提示词](docs/prompts.md) · [同一份材料的四种交付样稿](docs/example.md) · [经验来源](docs/sources.md)
 
-## 快速开始
+## 从哪里开始
 
-第一次使用可先看[同一份材料的四种交付样稿](docs/example.md)，对照论文结果、方法图、组会页面和专利支持关系的写法。
+| 助手 | 独立 Skill | 专项数 |
+|---|---|---:|
+| [论文写作助手](assistants/writing.md) | [论文起草](skills/paper-drafting/SKILL.md) · [论文定位与主张](skills/paper-positioning/SKILL.md) · [稿件编辑](skills/manuscript-editing/SKILL.md) · [审稿回复与修订](skills/peer-review-response/SKILL.md) · [投稿前审查](skills/submission-review/SKILL.md) | 15 |
+| [专利与软著助手](assistants/ip.md) | [发明挖掘与现有技术对比](skills/patent-discovery/SKILL.md) · [专利技术材料](skills/patent-drafting/SKILL.md) · [软件著作权材料](skills/software-registration/SKILL.md) | 10 |
+| [科研绘图助手](assistants/figures.md) | [科研图稿规划](skills/figure-planning/SKILL.md) · [方法、架构与路线图](skills/method-diagrams/SKILL.md) · [实验与证据图](skills/evidence-plots/SKILL.md) · [科研图像生成提示词](skills/figure-prompting/SKILL.md) · [科研图稿审查](skills/figure-review/SKILL.md) | 12 |
+| [科研汇报与PPT助手](assistants/slides.md) | [科研汇报与幻灯片策划](skills/research-slides/SKILL.md) · [幻灯片制作与验收](skills/slide-production/SKILL.md) · [科研演讲与答辩演练](skills/talk-rehearsal/SKILL.md) | 10 |
+| [文献调研助手](assistants/literature.md) | [论文检索与文献库](skills/literature-search/SKILL.md) · [论文精读与评审](skills/paper-reading/SKILL.md) · [引文证据核验](skills/citation-audit/SKILL.md) · [文献综合与比较](skills/literature-synthesis/SKILL.md) | 8 |
+| [实验研究助手](assistants/experiments.md) | [研究选题与论题](skills/research-framing/SKILL.md) · [假设迭代与验证](skills/hypothesis-testing/SKILL.md) · [实验矩阵与协议](skills/experiment-design/SKILL.md) · [数据、复现与运行审计](skills/reproduction-audit/SKILL.md) · [实验结果统计分析](skills/statistical-analysis/SKILL.md) | 10 |
+| [基金申报助手](assistants/grants.md) | [基金选题与申请规划](skills/grant-planning/SKILL.md) · [基金申请书预审](skills/grant-review/SKILL.md) | 5 |
 
-把所需的 `skills/<名称>/` 整个目录复制到 Agent 的技能目录，保留 `references/` 和 `agents/`。也可直接阅读 SKILL.md，复制相应提示词使用。下面四种调用方式都指定了材料和期望的结果。
+## 直接使用一个 Skill
 
-```text
-$patent-claim-support 对照这份说明书和权利要求草稿，逐项列出技术特征、
-段落号与附图标号。找不到依据的项单列，不补写未提供的实施例。
-```
+将所需的 `skills/<名称>/` 整个目录复制到支持 Agent Skills 的宿主，保留 `agents/` 和 `modules/`。每个入口都写明该读哪个工作流，单独安装时也可以使用。以下是三种调用示例。
 
 ```text
-$benchmark-paper-writing 根据表 2 和附录 B 重组引言。先解释旧指标
-无法区分的两种行为，再说明新增对照能回答什么问题。
+$paper-drafting 【摘要】根据表 2 和方法第 3 节写 180 词的英文摘要，保留测试条件。
+$patent-drafting 【权利要求支持】逐项核对权利要求与说明书段落，单列缺少实现依据的特征。
+$research-slides 【论文组会】用论文原图安排 12 分钟组会报告，最后留两分钟讨论。
 ```
 
-```text
-$paper-framework-figure 依据方法第 3 节，分别按数据流和核心干预设计两版总览图。
-标明每个模块的输入输出，给我可编辑的结构稿。
+如果此前安装了旧版，先按[对照表](docs/catalog.md)确认旧目录及本地修改，再用新入口替换旧配置。不要同时注册新旧两套目录。原来的 70 个 ID 在仓库路由器中仍可定位原工作流，宿主原生的 `$Skill` 命令请改用上表中的 27 个入口。
+
+## 用路由器按需加载
+
+在仓库根目录使用 Python 3 运行 [route.py](scripts/route.py)。路由器使用本地目录和规则，不请求网络，也不会自动运行实验或生成文件。
+
+```sh
+# 只看匹配结果，不读取工作流正文
+python scripts/route.py "帮我润色论文摘要" --json
+
+# 用 Skill 和专项目标限定范围，单引号保留美元符号
+python scripts/route.py '$paper-drafting 【摘要】根据全文写中英文摘要' --load
+
+# 通过旧名精确定位，载入助手、Skill 入口和所选工作流
+python scripts/route.py paper-abstract-writing --load
+
+# 需要交付模板时，显式载入该专项引用的文件
+python scripts/route.py patent-claim-support --load --references --json
 ```
 
-```text
-$paper-lab-meeting-slides 把这篇论文整理成 12 分钟组会报告。
-每页写一个结论、原文图号、讲解要点和时间，最后留两分钟讨论。
+以 `paper-abstract-writing` 为例，`--load` 将读取[论文写作助手](assistants/writing.md)、[论文起草入口](skills/paper-drafting/SKILL.md)和[摘要工作流](skills/paper-drafting/modules/paper-abstract-writing/workflow.md)。引言、结果等其它模块不会一起读入。仅指定助手或 Skill 时，先取得对应层级的说明。任务包含多个独立成果时，按依赖顺序分次选择，保留上一步的产物与来源。
+
+### 接入宿主
+
+宿主可以调用 CLI，也可以从 `scripts.route` 导入 `route_request(request, load=False, references=False)`。先按任务查询，再把所选路径下的正文传给模型。只复制 Skill 目录时，按各自的 `SKILL.md` 选择模块即可。使用脚本需要保留仓库的目录结构。
+
+| JSON 结果 | 宿主处理 |
+|---|---|
+| `matched` | 检查 `selection` 的 assistant、skill、module。只有助手或 Skill 时，可用它的说明进一步选择专项。 |
+| `ambiguous` | 查看 `candidates`，按交付物选择一个 ID。路由器不会同时加载多个候选。 |
+| `unmatched` | 核对 `unknown_ids`，或从[目录](docs/catalog.md)指定入口。 |
+
+`metadata_paths` 列出查过的索引，`loaded` 按读取顺序列出正文路径和内容。CLI 匹配成功返回 0，歧义或未命中返回 1，参数或配置错误返回 2。自然语言匹配依赖本地[词表](scripts/routing_terms.json)，复杂请求可指定 `$Skill名 【专项名】` 或直接使用旧 ID。
+
+支持的助手和 Skill 见 [catalog.json](catalog.json)。[18 份历史角色提示词](docs/roles.md)仅供选择协作风格，不额外注册为助手。
+
+## 迁移与检查
+
+从 [675a04a](https://github.com/luoyan96/dsh-research-skills/commit/675a04a) 迁移时，原工作流改名为 `modules/<原名>/workflow.md`，保留原有模板、调用元数据和[评测案例](evaluations/matrix.md)。检索、统计、Office 编辑、绘图和保存依赖宿主实际提供的工具。只把已执行并核验的操作记为完成。
+
+校验脚本和测试需要 PyYAML。以下命令分别检查目录、链接、入口与样例的对应关系，以及加载行为。
+
+```sh
+python scripts/validate_skills.py
+python -m unittest discover -s tests
 ```
 
-### 如何避免重复工作
-
-- 只写摘要时用 [摘要写作](skills/paper-abstract-writing/SKILL.md)。同时改正文、回复审稿人并追踪修改位置时用[整稿统筹](skills/research-writing-and-rebuttal/SKILL.md)。
-- 对比原始论文用[跨论文比较](skills/related-work-synthesis/SKILL.md)，把比较表写成段落用[相关工作](skills/paper-related-work-writing/SKILL.md)。
-- 画论文数据图用[实验数据图](skills/scientific-data-plot/SKILL.md)，复用已有数值做可编辑演示图用[演示图表重绘](skills/research-slide-chart-redraw/SKILL.md)。
-- 角色说明可作为合作背景。根据交付目标选一个入口，只有需要独立产物时才串联多个方法。
-
-## 证据与工具
-
-本仓库提供工作方法。检索、解析、核验、计算、绘图和导出能力取决于当前环境。使用 [dsh-research-plugins](https://github.com/luoyan96/dsh-research-plugins) 时以实际可用的工具契约为准。缺少工具时说明哪些步骤未执行，交付可核对的草稿、计划或代码。不要把未完成的操作写成成功记录。
-
-- **证据优先**：不虚构论文、DOI、页码、统计量、实验结果或期刊政策。
-- **产物可追溯**：工具可用时，重要文件由 `artifact_save` 保存，并使用统一的 [Artifact front matter](templates/artifact.md)。
-- **先计划，后执行**：安装依赖、下载、私有数据、GPU/付费资源、长任务、删除或覆盖均需明确批准。
-- **失败也要记录**：无结果、解析失败、未复现、空结果、超时或负结果都应成为结构化产物。
-- **统计看设计**：根据配对、重复测量、样本单位和假设选择方法，不按“指标名称”机械套检验。
-
-## 目录
-
-```text
-skills/        # 70 个可单独安装的 Skill
-templates/     # Artifact 和 Skill 共享模板
-fixtures/      # 成功与边界回归场景
-evaluations/   # 行为评测矩阵
-docs/          # 治理与分阶段设计材料
-scripts/       # 离线检查目录、元数据、链接与评测覆盖
-```
-
-## 开发与验收
-
-新增 Skill 时，从 [Skill 模板](templates/SKILL.md) 开始，在同一个样例文件中提供成功与边界场景，再登记到[分类目录](docs/catalog.md)和[评测矩阵](evaluations/matrix.md)。分类或数量变化时同步更新校验脚本的 `CATEGORIES`。
-
-本地最低检查项：
-
-1. `SKILL.md` 具有合法的 `name` 与 `description` front matter。
-2. 所有内部链接可解析，`agents/openai.yaml` 与 skill 名称一致。
-3. 每个关键事实可指向 source/artifact ID 与 locator。
-4. 所有有副作用的执行路径都在用户批准之后。
-
-在装有 PyYAML 的 Python 3 环境中，从仓库根目录运行 `python scripts/validate_skills.py`。结构检查通过后，按矩阵分别测试成功和边界场景。静态检查不能衡量回答质量。
-
-详见 [治理说明](docs/governance.md) 和 [评测矩阵](evaluations/matrix.md)。
-
-## 状态
-
-当前版本聚焦 AI/ML、工程与一般实证研究的通用科研步骤。领域专用的报告规范、数据访问政策和期刊投稿要求必须作为项目上下文或外部可验证来源提供。
+增加或调整专项时请参照[维护规则](docs/governance.md)。
