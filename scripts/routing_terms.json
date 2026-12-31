@@ -110,6 +110,11 @@
   "grant-workplan-and-budget": ["基金预算", "项目预算", "研究经费预算", "项目计划及预算", "预算和里程碑", "grant budget", "workplan and budget"],
   "grant-application-review": ["审核基金申请书", "基金申请书审核", "基金申请书预审", "检查申请书", "评审基金申请书", "申报书预审", "grant proposal review"],
 
+  "_acl": {
+    "research-language-polishing": ["翻译摘要", "翻译论文", "摘要翻译", "translate the abstract", "translate an abstract"],
+    "paper-framework-figure": ["画方法图", "draw a method diagram"]
+  },
+
   "_fallback": {
     "writing": ["论文", "manuscript"],
     "ip": ["专利", "软著", "patent", "copyright"],

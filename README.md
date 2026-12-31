@@ -6,6 +6,25 @@
 
 [查找全部专项和旧调用名](docs/catalog.md) · [24 条任务提示词](docs/prompts.md) · [同一份材料的四种交付样稿](docs/example.md) · [经验来源](docs/sources.md)
 
+## 已有稿件，准备投 ACL
+
+先看[整稿诊断与章节安排](skills/paper-drafting/acl/guide.md)。只改一节可以直接用[摘要逐句改写](skills/paper-drafting/acl/sections/abstract.md)、[引言逐段写法](skills/paper-drafting/acl/sections/introduction.md)或[结果段核数](skills/paper-drafting/acl/sections/results.md)。指导范围还包括相关工作、方法、实验设置、分析、结论、局限与附录。段落数量按具体稿件调整。
+
+可将这条指令和稿件一起交给论文写作助手：
+
+> 这篇稿件准备投 ACL。先根据主结果判断论文类型。给每段标出原位置、当前作用、缺少的证据和保留、移动、拆分或重写建议。先给我一版可以替换的英文摘要，逐句注明依据。把正文没有支持的说法单独列出。
+
+使用本地路由器时，以下命令返回供助手使用的写作指导，稿件通过宿主另行提供。
+
+```sh
+python scripts/route.py "已有稿件，准备投 ACL" --load
+python scripts/route.py "ACL 摘要逐句改写" --load --json
+python scripts/route.py "ACL 引言怎么写" --load --example humor
+python scripts/route.py "ACL 实验设置怎么写" --load --example impossible
+```
+
+整稿请求先加载总指南，具体章节只加载对应写作卡和适用的通用流程。需要参照原论文时，在 ACL 写作请求中配合 `--load` 指定 **一个** `--example`。可选 [humor · 评测任务](skills/paper-drafting/acl/examples/humor.md)、[backpack · 模型设计](skills/paper-drafting/acl/examples/backpack.md)、[impossible · 实证研究](skills/paper-drafting/acl/examples/impossible.md)。`--references` 仍用于请求通用流程的交付模板。原始论文不打包，分析文件附官方出处与页码。
+
 ## 从哪里开始
 
 | 助手 | 独立 Skill | 专项数 |
@@ -52,7 +71,9 @@ python scripts/route.py patent-claim-support --load --references --json
 
 ### 接入宿主
 
-宿主可以调用 CLI，也可以从 `scripts.route` 导入 `route_request(request, load=False, references=False)`。先按任务查询，再把所选路径下的正文传给模型。只复制 Skill 目录时，按各自的 `SKILL.md` 选择模块即可。使用脚本需要保留仓库的目录结构。
+宿主可以调用 CLI，也可以从 `scripts.route` 导入 `route_request(request, load=False, references=False, example=None)`。先按任务查询，再把所选路径下的正文传给模型。只复制 Skill 目录时，按各自的 `SKILL.md` 选择模块即可。使用脚本需要保留仓库的目录结构。
+
+ACL 写作结果会带上 `selection.acl`。其中 `section` 为 `null` 时表示整稿指南，有值时表示具体章节。即使多个章节共用 `paper-drafting`，宿主仍可据此区分。只有传入示例名并启用加载时才会读入相应案例。可用[模拟稿件](evaluations/acl-writing.md)验证从选择到改稿的全过程。
 
 | JSON 结果 | 宿主处理 |
 |---|---|

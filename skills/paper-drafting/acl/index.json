@@ -1,0 +1,68 @@
+{
+  "manuscript": [
+    "论文", "稿件", "稿子", "全稿", "整稿", "全文", "投稿", "准备投", "打算投", "想投", "拟投", "写作", "投稿大纲",
+    "paper", "manuscript", "submission", "submit", "submitting", "draft", "outline"
+  ],
+  "whole_manuscript": [
+    "修改整篇", "改写整篇", "重写整篇", "诊断整篇", "修改全文", "改写全文", "重写全文", "诊断全文", "整篇修改", "整篇改写",
+    "整稿改写", "整稿诊断", "全稿诊断", "整篇结构", "整稿结构", "从摘要到结论", "从引言到结论", "给每段标出", "全篇逐段", "全文逐段", "整稿逐段",
+    "diagnose the whole manuscript", "revise the entire manuscript", "revise the entire paper", "rewrite the entire paper", "full manuscript diagnosis", "full-paper revision"
+  ],
+  "submission_check": [
+    "投稿前检查", "投稿前自查", "投稿前核对", "投稿前审查", "检查投稿材料", "投稿材料检查",
+    "检查匿名", "匿名检查", "匿名要求", "匿名化", "检查格式", "格式要求", "双盲投稿", "投稿清单",
+    "submission checklist", "presubmission check", "pre-submission check", "submission requirements",
+    "formatting requirements", "anonymization check", "anonymisation check", "check anonymity", "check submission"
+  ],
+  "sections": {
+    "abstract": {
+      "aliases": ["摘要", "abstract"],
+      "module": "paper-abstract-writing"
+    },
+    "introduction": {
+      "aliases": ["引言", "绪论", "前言", "研究问题", "introduction", "intro", "research question", "research questions"],
+      "module": "paper-introduction-writing"
+    },
+    "related-work": {
+      "aliases": ["相关工作", "相关研究", "文献综述", "related work", "related works", "literature review"],
+      "module": "paper-related-work-writing"
+    },
+    "methods": {
+      "aliases": [
+        "方法", "模型架构", "任务定义", "基准构建", "数据集构建", "method", "methods", "methodology", "model architecture",
+        "task definition", "problem formulation", "benchmark construction", "dataset construction"
+      ],
+      "module": "paper-methods-writing"
+    },
+    "experiments": {
+      "aliases": [
+        "实验", "实验设置", "实验部分", "实验章节", "实验设计", "评估设置", "实验协议", "实验方法",
+        "experiments", "experiment", "experiment setup", "experimental setup", "experimental design", "evaluation setup"
+      ]
+    },
+    "results": {
+      "aliases": ["结果", "实验结果", "主要结果", "results", "main results", "experimental results", "experiment results"],
+      "module": "paper-results-writing"
+    },
+    "analysis": {
+      "aliases": [
+        "分析", "讨论", "实验分析", "结果分析", "实验结果分析", "分析实验结果", "结果与讨论", "误差分析", "错误分析", "消融分析", "消融实验", "案例分析",
+        "analysis", "discussion", "result analysis", "results analysis", "analysis of results", "analysis of experimental results", "results and discussion", "error analysis", "ablation study", "ablation studies", "case study"
+      ],
+      "module": "paper-discussion-writing"
+    },
+    "conclusion": {
+      "aliases": ["结论", "总结", "结尾", "conclusion", "conclusions", "concluding remarks"]
+    },
+    "limitations": {
+      "aliases": [
+        "局限", "局限性", "限制", "局限性声明", "伦理声明", "伦理考量",
+        "limitations", "limitation", "limitations section", "ethics statement", "ethical statement", "ethical considerations"
+      ]
+    },
+    "appendix": {
+      "aliases": ["附录", "补充材料", "appendix", "appendices", "supplementary materials", "supplementary material"]
+    }
+  },
+  "examples": ["humor", "backpack", "impossible"]
+}

@@ -4,7 +4,7 @@
 
 ## 选择 Skill
 
-- [论文起草](../skills/paper-drafting/SKILL.md)。根据正文、方法和结果起草整稿或指定章节。点名章节时进入对应工作流，多章节一起改时再使用整稿统筹。
+- [论文起草](../skills/paper-drafting/SKILL.md)。根据正文、方法和结果起草整稿或指定章节。已有稿件准备投 ACL 时，从论文起草的 ACL 分节指南开始。只问摘要时按句改写，只问引言时按段定位。投稿文件合规核对另走投稿前审查。
 - [论文定位与主张](../skills/paper-positioning/SKILL.md)。把主张对应到证据，或说明基准任务的新评价设计解决了哪个问题。
 - [稿件编辑](../skills/manuscript-editing/SKILL.md)。润色表述，或编辑 LaTeX 源码和核对标签、公式与交叉引用。
 - [审稿回复与修订](../skills/peer-review-response/SKILL.md)。按意见编号起草回复，或验证声称完成的修改是否真的出现在稿件中。

@@ -1,5 +1,17 @@
 # 收录范围与来源
 
+## ACL 写作方法与范例
+
+[逐段指南](../skills/paper-drafting/acl/guide.md)优先采用个人 `acl-benchmark-writing` 的 `writing.md`、`casebook.md`、`figure-design.md` 和 `review.md`。沿用最小反例、受控比较、独立发现、双语限定词核对、配对转移和图文互检。练习另造数据，未将私人论文或图稿作为公共教材。
+
+| 写作问题 | 会议定稿 | 奖项出处与细读 |
+|---|---|---|
+| 抽象能力怎样拆成可评价的任务？ | [Do Androids Laugh at Electric Sheep?](https://aclanthology.org/2023.acl-long.41/) | [ACL 2023 Best Paper](https://2023.aclweb.org/program/best_papers/) · [评测论文细读](../skills/paper-drafting/acl/examples/humor.md) |
+| 怎样从架构约束推导验证实验？ | [Backpack Language Models](https://aclanthology.org/2023.acl-long.506/) | [ACL 2023 Outstanding Paper](https://2023.aclweb.org/program/best_papers/) · [方法论文细读](../skills/paper-drafting/acl/examples/backpack.md) |
+| 上一个实验的局限如何引出下一个实验？ | [Mission: Impossible Language Models](https://aclanthology.org/2024.acl-long.787/) | [ACL 2024 Best Paper](https://2024.aclweb.org/program/best_papers/) · [实证论文细读](../skills/paper-drafting/acl/examples/impossible.md) |
+
+三篇论文用于比较叙事方式。章序、段落数和取舍建议是对定稿的编辑分析，不能代替当轮官方投稿要求。
+
 ## 版本迁移
 
 以 `675a04a` 的 70 个 Skill 为来源。原 `SKILL.md` 在相应模块中改名为 `workflow.md`，同级模板和原有调用元数据一并保留。见[新入口和原名对照](catalog.md)。历史提示词里出现的旧调用名可交给路由器解析。

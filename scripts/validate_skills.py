@@ -8,6 +8,11 @@ from collections import Counter
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
+if __package__:
+    from .route import ACL_FOLDER, ACL_INDEX_PATH, validate_acl_index
+else:
+    from route import ACL_FOLDER, ACL_INDEX_PATH, validate_acl_index
+
 try:
     import yaml
 except ModuleNotFoundError as error:
@@ -38,6 +43,11 @@ LEGACY_FIXTURE_NAMES = {
     "statistical-result-analysis": "statistical-analysis-paired",
     "systematic-literature-review": "slr-incomplete-screening",
 }
+ACL_SECTIONS = {
+    "abstract", "introduction", "related-work", "methods", "experiments", "results",
+    "analysis", "conclusion", "limitations", "appendix",
+}
+ACL_EXAMPLES = {"humor", "backpack", "impossible"}
 SLUG = r"[a-z0-9]+(?:-[a-z0-9]+)*"
 SKILL_PATH = re.compile(rf"skills/{SLUG}/SKILL\.md")
 WORKFLOW_PATH = re.compile(rf"skills/{SLUG}/modules/({SLUG})/workflow\.md")
@@ -406,11 +416,33 @@ def check_fixtures(fixtures, markdown, errors):
                 errors.append(f"{fixture}: expected one {heading} heading")
 
 
+def check_acl(skills, markdown, errors):
+    try:
+        index = validate_acl_index(
+            json.loads(read_text(ACL_INDEX_PATH, errors), object_pairs_hook=unique_json_mapping),
+            set(skills.get("paper-drafting", [])),
+        )
+    except (TypeError, ValueError) as error:
+        errors.append(f"{ACL_INDEX_PATH}: invalid routing metadata ({error})")
+        return
+    check_coverage(f"{ACL_INDEX_PATH} sections", index["sections"].keys(), ACL_SECTIONS, errors)
+    check_coverage(f"{ACL_INDEX_PATH} examples", index["examples"], ACL_EXAMPLES, errors)
+    paths = [f"{ACL_FOLDER}/guide.md"]
+    paths += [f"{ACL_FOLDER}/sections/{section}.md" for section in index["sections"]]
+    paths += [f"{ACL_FOLDER}/examples/{example}.md" for example in index["examples"]]
+    content_paths = [path for path in markdown if path.startswith(ACL_FOLDER + "/")]
+    check_coverage(f"{ACL_FOLDER}/ Markdown", content_paths, paths, errors)
+    for path in content_paths:
+        if not markdown[path].strip():
+            errors.append(f"{path}: missing ACL guidance body")
+
+
 def main():
     errors = []
     assistants, skills, modules = read_catalog(errors)
     markdown, links = read_markdown(errors)
     check_structure(assistants, skills, modules, markdown, links, errors)
+    check_acl(skills, markdown, errors)
     workflow_paths = [f"{directory}/workflow.md" for directory in modules]
     check_document_rows("docs/catalog.md", markdown, links, workflow_paths, errors)
     fixtures = check_document_rows(
